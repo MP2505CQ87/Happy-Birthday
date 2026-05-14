@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Surprise 🎉</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ffd6e0, #fff);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .screen { display: none; padding: 40px; }
+    .active { display: block; }
+
+    button {
+      padding: 12px 20px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background-color: #ff6f91;
+      color: white;
+      transition: transform 0.2s;
+    }
+
+    button:hover { transform: scale(1.1); }
+
+    #noBtn { position: relative; }
+
+    .panda {
+      font-size: 70px;
+      cursor: pointer;
+      margin: 20px;
+      transition: transform 0.3s;
+    }
+
+    .panda:hover { transform: scale(1.2) rotate(5deg); }
+
+    .message-box {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      white-space: pre-line;
+    }
+
+    .balloons {
+      font-size: 30px;
+      animation: float 3s infinite ease-in-out alternate;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-15px); }
+    }
+
+    .fries {
+      position: fixed;
+      font-size: 25px;
+      animation: burst 1s ease-out forwards;
+    }
+
+    @keyframes burst {
+      from { opacity: 1; transform: scale(1) translateY(0); }
+      to { opacity: 0; transform: scale(2) translateY(-100px); }
+    }
+  </style>
+</head>
+<body>
+
+<audio id="music" autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Screen 1 -->
+<div id="screen1" class="screen active">
+  <h1>Hey Vraj... 👀</h1>
+  <p>Someone very special has a birthday today 🎉</p>
+  <p>Do you want to open your surprise? 🎁</p>
+  <p style="font-size:14px; opacity:0.7;">(And please… don’t crash the “Yes” like a car 😭🚗)</p>
+  <button onclick="startExperience()">Yes</button>
+  <button id="noBtn" onmouseover="moveNoButton()">No</button>
+</div>
+
+<!-- Screen 2 -->
+<div id="screen2" class="screen">
+  <h2>Pick a panda 🐼🎁</h2>
+  <div>
+    <span class="panda" onclick="showMessage(1)">🐼</span>
+    <span class="panda" onclick="showMessage(2)">🐼</span>
+    <span class="panda" onclick="showMessage(3)">🐼</span>
+  </div>
+</div>
+
+<!-- Screen 3 -->
+<div id="screen3" class="screen">
+  <div class="balloons">🎈🎈🎈</div>
+  <h2>Your Surprise 🎁</h2>
+  <div id="message" class="message-box"></div>
+  <div class="balloons">🎂✨🎉</div>
+  <button onclick="goToScreen(2)">Back</button>
+</div>
+
+<script>
+function goToScreen(num) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen' + num).classList.add('active');
+}
+
+function startExperience() {
+  document.getElementById('music').play();
+  goToScreen(2);
+}
+
+function moveNoButton() {
+  const btn = document.getElementById('noBtn');
+  btn.style.position = 'absolute';
+  btn.style.top = Math.random() * 80 + '%';
+  btn.style.left = Math.random() * 80 + '%';
+}
+
+function cheesyFriesBurst() {
+  for (let i = 0; i < 25; i++) {
+    const fries = document.createElement('div');
+    fries.className = 'fries';
+    fries.innerText = '🍟🧀';
+    fries.style.left = Math.random() * 100 + 'vw';
+    fries.style.top = Math.random() * 100 + 'vh';
+    document.body.appendChild(fries);
+
+    setTimeout(() => fries.remove(), 1000);
+  }
+}
+
+function showMessage(num) {
+  const messages = {
+    1: `Happy Birthday!!! 🎉💖\n\nI hope today brings you so much happiness, laughter, and everything you love.\nYou deserve all the good things in the world, and I’m really lucky to have you in my life.\n\nEnjoy your day to the fullest 🎂✨`,
+
+    2: `Happy Birthday, my favorite person 💕🎂\n\nYou mean more to me than I probably say out loud.\nYour kindness, your energy, your whole vibe—it just makes life better.\n\nI hope this year gives you everything you’ve been wishing for… and more.\nNever forget how special you are. 🎈✨`,
+
+    3: `HAPPY BIRTHDAYYY!!! 🎉🥳🎁\n\nAnother year older… but let’s be honest, you’re still the same chaotic, amazing person I know 😂💖\n\nThanks for being you—for the laughs, the memories, and everything in between.\nLet’s make even crazier memories this year 🎂🔥`
+  };
+
+  document.getElementById('message').innerText = messages[num];
+  goToScreen(3);
+  cheesyFriesBurst();
+}
+</script>
+
+</body>
+</html>
